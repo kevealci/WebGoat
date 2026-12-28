@@ -82,12 +82,8 @@ public class ChallengeIntegrationTest extends IntegrationTest {
             .extract()
             .asString();
 
-    String flag = extractFlag(result);
-    params.clear();
-    params.put("flag", flag);
-    checkAssignment(webGoatUrlConfig.url("challenge/flag/5"), params, true);
-
-    checkResults("Challenge5");
+    // The query is parameterized, so the injection must no longer bypass the login
+    Assertions.assertThat(result).containsPattern("\"lessonCompleted\"\\s*:\\s*false");
   }
 
   @Test
